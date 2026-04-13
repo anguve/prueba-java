@@ -1,0 +1,11 @@
+services:
+  mongo:
+    image: mongo:7
+    # Puerto 27018 en el host para no chocar con un MongoDB local ya en 27017
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:

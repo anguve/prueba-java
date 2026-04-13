@@ -1,0 +1,18 @@
+# Perfil producción: sin secreto JWT por defecto — debe inyectarse por entorno / secret manager.
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+    clock-skew-seconds: ${JWT_CLOCK_SKEW_SECONDS:60}
+    issuer: ${JWT_ISSUER:btg-funds-api}
+  security:
+    enable-hsts: ${SECURITY_ENABLE_HSTS:true}
+
+logging:
+  level:
+    org.springframework.security: WARN

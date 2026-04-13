@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: funds-api
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27018/funds}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+    clock-skew-seconds: ${JWT_CLOCK_SKEW_SECONDS:60}
+    issuer: ${JWT_ISSUER:}
+  security:
+    # Activar solo detrás de HTTPS terminado (p. ej. balanceador).
+    enable-hsts: ${SECURITY_ENABLE_HSTS:false}
+  initial-balance-cop: 500000
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+logging:
+  level:
+    com.btg.pactual.funds: INFO
